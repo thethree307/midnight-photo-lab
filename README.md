@@ -1,5 +1,10 @@
 # Midnight Photo Lab · 凌晨洗印店
 
+[![make.fun](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
+![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/thethree307/midnight-photo-lab/rank.svg)
+![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/thethree307/midnight-photo-lab/reward.svg)
+
+
 A single-room browser escape game. You are locked in a photo darkroom at 3am,
 under red safelight. Read the drying photographs, open the storage cabinet's
 dial lock, mix the right chemistry, develop the last roll of film, and work
