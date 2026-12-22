@@ -1,7 +1,4 @@
-// Midnight Photo Lab entry program (Node 22, standard library only).
-// Copies game/ and screenshots/ beside this file into the output directory
-// (MAKEFUN_OUTPUT_DIR locally, /output in the grader) and writes dossier.json
-// with the vendored make.fun library, exactly as the kit requires.
+// Midnight Photo Lab — game logic: state, locks, inventory, hints.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
