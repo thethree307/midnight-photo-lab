@@ -14,7 +14,7 @@ function clickShelves(){
 function pickChem(k){
   closeModal('chemModal');
   if(k==='dev'){state.chem=true;gain('slot-chem');say('Right — developer first. It shimmers in the tray. Now develop the film.');}
-  else say('Wrong. The label says: first let the image appear — that is the developer's job. Choose again.');
+  else say('Wrong. The label says: first let the image appear — that is the the developer job. Choose again.');
 }
 function clickTrays(){
   if(state.film&&state.tweezers&&!state.chem){say('The tray is empty. Mix developer from the chemical shelf first — wrong order ruins film.');return}
@@ -85,7 +85,7 @@ const pad=$("pad");
 });
 
 function clickPhone(){
-  if(state.photo){say('The shopkeeper's recording: 'Four digits. First: the clock's hour hand in a mirror. Middle two: the house number where he stands. Last: how many photographs hang on the wall.'');return}
+  if(state.photo){say('The shopkeeper recording: Four digits. First: the clock hour hand in a mirror. Middle two: the house number where he stands. Last: how many photographs hang on the wall.');return}
   say('A rotary telephone; only static. The 3 and 9 on its dial are worn bright.');
 }
 function hint(){
