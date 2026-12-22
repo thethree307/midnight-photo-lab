@@ -3,104 +3,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>凌晨洗印店 · 密室逃脱</title>
+<title>Midnight Photo Lab · Escape Room</title>
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-<h1>凌晨洗印店</h1>
-<div class="sub">凌晨三点，你被反锁在洗印店的暗房里。红灯下的一切，都藏着出去的顺序。</div>
+<h1>Midnight Photo Lab</h1>
+<div class="sub">3 a.m. You are locked in a photo darkroom. Under the red safelight, everything hides the order of escape.</div>
 
 <div id="room">
-  <div class="hot" id="door" onclick="openDoor()"><div class="tag">🚪 暗房门 · 密码键盘</div></div>
-  <div class="hot" id="photos" onclick="show('photoModal')"><div class="tag">🖼️ 照片墙</div></div>
-  <div class="hot" id="trays" onclick="clickTrays()"><div class="tag">🧪 显影槽</div></div>
-  <div class="hot" id="cabinet" onclick="openCabinet()"><div class="tag">🗄️ 寄存柜 · 转盘锁</div></div>
-  <div class="hot" id="clock" onclick="say('墙上的钟停在三点整。秒针不动，像是这间店的时间被按了暂停。')"><div class="tag">🕒 挂钟</div></div>
-  <div class="hot" id="phone" onclick="clickPhone()"><div class="tag">☎️ 电话</div></div>
-  <div class="hot" id="shelves" onclick="clickShelves()"><div class="tag">🧴 药水架</div></div>
-  <div class="hot" id="printer" onclick="say('收据机还热着，刚吐出一张空白收据。真正的收据，应该和底片一起被寄存了。')"><div class="tag">🧾 收据机</div></div>
+  <div class="hot" id="door" onclick="openDoor()"><div class="tag">🚪 Darkroom door · keypad</div></div>
+  <div class="hot" id="photos" onclick="show('photoModal')"><div class="tag">🖼️ Photo wall</div></div>
+  <div class="hot" id="trays" onclick="clickTrays()"><div class="tag">🧪 Developing trays</div></div>
+  <div class="hot" id="cabinet" onclick="openCabinet()"><div class="tag">🗄️ Storage cabinet · dial lock</div></div>
+  <div class="hot" id="clock" onclick="say('The clock stopped at exactly three. The second hand is frozen.')"><div class="tag">🕒 Wall clock</div></div>
+  <div class="hot" id="phone" onclick="clickPhone()"><div class="tag">☎️ Telephone</div></div>
+  <div class="hot" id="shelves" onclick="clickShelves()"><div class="tag">🧴 Chemical shelf</div></div>
+  <div class="hot" id="printer" onclick="say('The receipt printer is still warm; the real receipt must be stored with the film.')"><div class="tag">🧾 Receipt printer</div></div>
 </div>
 
 <div id="bar">
-  <span>🎒 物品栏：</span>
+  <span>🎒 Inventory:</span>
   <div id="inv">
-    <div class="slot" id="slot-tweezers">🥢 镊子</div>
-    <div class="slot" id="slot-film">🎞️ 未显影底片</div>
-    <div class="slot" id="slot-receipt">🧾 取件收据</div>
-    <div class="slot" id="slot-chem">🧴 显影液</div>
-    <div class="slot" id="slot-photo">🖼️ 显影照片</div>
+    <div class="slot" id="slot-tweezers">🥢 Tweezers</div>
+    <div class="slot" id="slot-film">🎞️ Undeveloped film</div>
+    <div class="slot" id="slot-receipt">🧾 Receipt</div>
+    <div class="slot" id="slot-chem">🧴 Developer</div>
+    <div class="slot" id="slot-photo">🖼️ Developed photo</div>
   </div>
-  <button onclick="hint()">💡 提示</button>
-  <button onclick="location.reload()">↻ 重开</button>
+  <button onclick="hint()">💡 Hint</button>
+  <button onclick="location.reload()">↻ Restart</button>
 </div>
-<div id="msg">门上的密码键盘亮着绿灯。先四处看看——照片墙、显影槽、寄存柜。</div>
+<div id="msg">The door keypad glows green. Look around — photo wall, trays, cabinet.</div>
 
 <div class="modal" id="photoModal"><div class="card">
-  <h2>🖼️ 照片墙</h2>
-  <p>三张照片挂在绳上晾干，背面都写着显影秒数：</p>
+  <h2>🖼️ Photo wall</h2>
+  <p>Three photographs hang drying. Each back is marked with its developing time:</p>
   <div class="photos3">
-    <div class="ph"><div class="pic">🛣️</div>无人的路<br>显影 <b>30 秒</b></div>
-    <div class="ph"><div class="pic">🏚️</div>老房子<br>显影 <b>45 秒</b></div>
-    <div class="ph"><div class="pic">🧍</div>站着的人<br>显影 <b>12 秒</b></div>
+    <div class="ph"><div class="pic">🛣️</div>Empty road<br>developed <b>30s</b></div>
+    <div class="ph"><div class="pic">🏚️</div>Old house<br>developed <b>45s</b></div>
+    <div class="ph"><div class="pic">🧍</div>Standing man<br>developed <b>12s</b></div>
   </div>
-  <div class="note">墙上钉着店主的字条：「寄存柜转盘——按<b>人、屋、路</b>的顺序，取显影秒数的<b>头一位</b>。」</div>
-  <div class="closeRow"><button onclick="closeModal('photoModal')">记下了</button></div>
+  <div class="note">A note from the shopkeeper: "Cabinet dial — in the order <b>man, house, road</b>, take the <b>first digit</b> of each developing time."</div>
+  <div class="closeRow"><button onclick="closeModal('photoModal')">Got it</button></div>
 </div></div>
 
 <div class="modal" id="dialModal"><div class="card">
-  <h2>🗄️ 寄存柜 · 三位转盘锁</h2>
-  <p>转动三个数字轮，对准密码后开柜。</p>
+  <h2>🗄️ Cabinet · 3-digit dial lock</h2>
+  <p>Turn the three dials to the code, then open.</p>
   <div class="dialRow" id="dialRow"></div>
   <div class="closeRow">
-    <button onclick="closeModal('dialModal')">离开</button>
-    <button onclick="tryDial()">开柜</button>
+    <button onclick="closeModal('dialModal')">Leave</button>
+    <button onclick="tryDial()">Open</button>
   </div>
 </div></div>
 
 <div class="modal" id="receiptModal"><div class="card">
-  <h2>🧾 寄存柜里</h2>
-  <p>柜子里只有一卷未显影的底片，和一张取件收据：</p>
+  <h2>🧾 Inside the cabinet</h2>
+  <p>Inside: one roll of undeveloped film, and a receipt:</p>
   <div class="receipt">
-    凌晨洗印店 · 取件单<br>
-    取件号：6392<br>
-    备注：密码不是取件号，<br>
-    别被它骗了。显影底片。
+    Midnight Photo Lab · claim ticket<br>
+    Claim no: 6392<br>
+    Note: the code is NOT the claim number.<br>Do not be fooled. Develop the film.
   </div>
-  <div class="closeRow"><button onclick="closeModal('receiptModal');say('拿到未显影底片和收据。收据特意写着：密码不是取件号，别被它骗了。先把底片显影看看。')">收好</button></div>
+  <div class="closeRow"><button onclick="closeModal('receiptModal');say('You take the film and receipt. It warns: the code is not the claim number. Develop the film.')">Take both</button></div>
 </div></div>
 
 <div class="modal" id="developModal"><div class="card">
-  <h2>🖼️ 显影完成</h2>
-  <p>影像慢慢浮出来——是照片墙上那个站着的人，站在老房子前，门牌号是 <b>47</b>。他手里举着一块牌子，牌子上的字是反的，像照在镜子里：</p>
-  <div class="developed"><div class="big">🧍🪧</div><p style="font-size:20px;letter-spacing:3px;margin-top:10px">「我站的地方，时间是反的」</p></div>
-  <div class="closeRow"><button onclick="closeModal('developModal');say('显影照片：老房子门牌 47，牌子上写「我站的地方，时间是反的」。时间是反的……墙上的钟停在三点，镜子里的三点是几点？还有，电话也许知道点什么。')">去开门</button></div>
+  <h2>🖼️ Developed</h2>
+  <p>The image surfaces — the standing man before the old house, door number <b>47</b>, holding a sign with reversed writing:</p>
+  <div class="developed"><div class="big">🧍🪧</div><p style="font-size:20px;letter-spacing:3px;margin-top:10px">"Where I stand, time runs backwards"</p></div>
+  <div class="closeRow"><button onclick="closeModal('developModal');say('Developed photo: house number 47; the sign says "Where I stand, time runs backwards". Backwards time... the clock stopped at three; what is three in a mirror? The telephone may know.')">To the door</button></div>
 </div></div>
 
 <div class="modal" id="chemModal"><div class="card">
-  <h2>🧴 药水架</h2>
-  <p>三瓶药水并排：定影液、显影液、停显液。架子上的标签写着：「顺序错了，底片就毁了。先让影像出来，再让它停下，最后把它定住。」</p>
-  <p style="margin-top:10px">你先拿哪一瓶配显影槽？</p>
+  <h2>🧴 Chemical shelf</h2>
+  <p>Three bottles: fixer, developer, stop bath. The label reads: "Wrong order ruins the film. First let the image appear, then stop it, then fix it in place."</p>
+  <p style="margin-top:10px">Which bottle do you pour into the tray first?</p>
   <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
-    <button onclick="pickChem('fix')">定影液</button>
-    <button onclick="pickChem('dev')">显影液</button>
-    <button onclick="pickChem('stop')">停显液</button>
+    <button onclick="pickChem('fix')">Fixer</button>
+    <button onclick="pickChem('dev')">Developer</button>
+    <button onclick="pickChem('stop')">Stop bath</button>
   </div>
-  <div class="closeRow"><button onclick="closeModal('chemModal')">先想想</button></div>
+  <div class="closeRow"><button onclick="closeModal('chemModal')">Think first</button></div>
 </div></div>
 
 <div class="modal" id="padModal"><div class="card">
-  <h2>🚪 暗房门 · 密码键盘</h2>
-  <p>输入四位数字密码。</p>
+  <h2>🚪 Darkroom door · keypad</h2>
+  <p>Enter the 4-digit code.</p>
   <div id="padDisplay">____</div>
   <div class="pad" id="pad"></div>
-  <div class="closeRow"><button onclick="closeModal('padModal')">离开</button></div>
+  <div class="closeRow"><button onclick="closeModal('padModal')">Leave</button></div>
 </div></div>
 
 <div class="modal" id="winModal"><div class="card" id="win">
   <div style="font-size:54px">🌅</div>
-  <h2>门开了</h2>
-  <p>密码正确，铁门缓缓滑开，凌晨的冷风灌进来。<br>你回头看了一眼照片墙——那个站着的人，好像比刚才近了一点。<br>你决定不再回头。</p>
-  <div class="closeRow" style="justify-content:center"><button onclick="location.reload()">再玩一次</button></div>
+  <h2>The door opens</h2>
+  <p>The code is right. The iron door slides open; cold dawn air rushes in.<br>You glance back — the standing man seems a little closer.<br>You decide not to look back again.</p>
+  <div class="closeRow" style="justify-content:center"><button onclick="location.reload()">Play again</button></div>
 </div></div>
 
 <script src="src/game.js"></script>
