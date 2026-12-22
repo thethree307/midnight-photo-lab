@@ -1,0 +1,48 @@
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+body{background:radial-gradient(1000px 600px at 50% -10%,#4a1414,#120608 70%);color:#f3e9e2;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+h1{font-size:27px;letter-spacing:4px;text-shadow:0 0 18px rgba(255,60,40,.6)}
+.sub{color:#c9a294;font-size:14px;margin:4px 0 12px}
+#room{position:relative;width:min(1000px,97vw);aspect-ratio:16/10;background:url(../room.jpg) center/cover no-repeat;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 40px rgba(200,30,20,.25);border:2px solid #3a1512}
+.hot{position:absolute;cursor:pointer;border-radius:10px;transition:box-shadow .15s}
+.hot:hover{box-shadow:inset 0 0 0 2px rgba(255,190,120,.75),0 0 18px rgba(255,120,60,.45)}
+.hot .tag{position:absolute;left:50%;transform:translateX(-50%);bottom:-6px;background:rgba(10,4,4,.82);border:1px solid #7a3a2a;padding:2px 10px;border-radius:999px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+.hot:hover .tag{opacity:1}
+#door{left:0;top:5%;width:16.5%;height:88%}
+#photos{left:27%;top:19%;width:31%;height:25%}
+#trays{left:30%;top:52%;width:31%;height:14%}
+#cabinet{right:0;top:18%;width:17.5%;height:72%}
+#clock{right:4.5%;top:2%;width:7%;height:13%}
+#phone{left:58.5%;top:46%;width:6.5%;height:11%}
+#printer{left:67.5%;top:47%;width:8%;height:11%}
+#shelves{left:61%;top:8%;width:19%;height:30%}
+#bar{width:min(1000px,97vw);display:flex;gap:10px;align-items:center;margin-top:14px;background:linear-gradient(#2b1210,#1c0b0a);border:1px solid #5a2a20;border-radius:12px;padding:10px 14px;flex-wrap:wrap}
+#inv{display:flex;gap:8px;flex:1;flex-wrap:wrap}
+.slot{min-width:92px;text-align:center;background:#140807;border:1px dashed #6b3a2c;border-radius:10px;padding:8px 6px;font-size:14px;color:#8a6a5c}
+.slot.got{border-style:solid;border-color:#ffb37a;color:#ffd9ae}
+button{background:#8e2418;color:#ffe9dd;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-size:15px}
+button:hover{background:#b03020}
+#msg{width:min(1000px,97vw);min-height:54px;background:linear-gradient(#2b1210,#1c0b0a);border:1px solid #5a2a20;border-radius:12px;padding:12px 16px;margin-top:10px;line-height:1.65}
+.modal{position:fixed;inset:0;background:rgba(8,2,2,.78);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+.card{background:linear-gradient(#331512,#1e0c0a);border:1px solid #7a3a2a;border-radius:16px;max-width:580px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.card h2{margin-bottom:12px;font-size:21px;letter-spacing:2px}
+.card p{line-height:1.75}
+.photos3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.ph{background:#e8ded2;color:#2a1a14;border-radius:4px;padding:8px;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.ph .pic{font-size:44px;background:linear-gradient(#5a2a22,#2a1210);border-radius:3px;padding:16px 0;margin-bottom:8px}
+.ph b{color:#8e2418}
+.note{background:#140807;border-left:4px solid #c0392b;border-radius:6px;padding:10px 14px;margin:12px 0;line-height:1.7}
+.dialRow{display:flex;justify-content:center;gap:14px;margin:16px 0}
+.dial{text-align:center}
+.dial .num{font-size:40px;background:#0d0505;border:2px solid #7a3a2a;border-radius:12px;width:64px;padding:8px 0;color:#ffb37a}
+.dial button{margin-top:6px;padding:6px 14px}
+#padDisplay{font-size:34px;letter-spacing:12px;text-align:center;background:#0d0505;border:1px solid #7a3a2a;border-radius:10px;padding:10px;margin:12px 0;color:#ffb37a;min-height:64px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{padding:14px;font-size:19px;background:#3a1a14}
+.pad button:hover{background:#55241b}
+.receipt{background:#f2ead8;color:#33241a;border-radius:4px;padding:16px 20px;font-family:monospace;line-height:1.9;margin:12px 0}
+.developed{background:linear-gradient(#3a1a16,#170a08);border:8px solid #e8ded2;border-radius:4px;padding:26px;text-align:center;margin:14px 0}
+.developed .big{font-size:52px}
+.closeRow{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+#win{text-align:center}
+@media(max-width:640px){.ph .pic{font-size:30px}h1{font-size:22px}.slot{min-width:76px;font-size:13px}}
